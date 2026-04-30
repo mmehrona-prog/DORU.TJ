@@ -1,0 +1,177 @@
+/* Основные переменные и сброс настроек */
+:root {
+    --main-green: #27ae60;
+    --dark-green: #1e8449;
+    --bg-color: #f0f4f3;
+    --text-color: #2c3e50;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    color: var(--text-color);
+    
+    /* ФОНОВЫЙ УЗОР (Медицинские точки) */
+    background-color: var(--bg-color);
+    background-image: radial-gradient(var(--main-green) 0.5px, transparent 0.5px), 
+                      radial-gradient(var(--main-green) 0.5px, var(--bg-color) 0.5px);
+    background-size: 20px 20px;
+    background-position: 0 0, 10px 10px;
+    background-attachment: fixed;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Шапка */
+header {
+    background-color: var(--main-green);
+    color: white;
+    padding: 60px 0 90px 0;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+header h1 { margin: 0; font-size: 48px; letter-spacing: 3px; }
+.subtitle { opacity: 0.9; font-weight: 300; margin-top: 10px; }
+
+/* Блок поиска (Отступы и тени) */
+.search-box {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 35px; /* Увеличенное расстояние между полями */
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    margin: -50px auto 40px; /* Наплыв на шапку */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px; /* Расстояние между текстом и полем ввода */
+    min-width: 200px;
+}
+
+.flex-grow { flex: 1; }
+
+label { font-weight: 600; color: #555; font-size: 15px; }
+
+input, select {
+    padding: 14px;
+    border: 2px solid #edf2f7;
+    border-radius: 10px;
+    font-size: 16px;
+    outline: none;
+    background-color: #f9fbfd;
+    transition: 0.3s;
+}
+
+input:focus {
+    border-color: var(--main-green);
+    background-color: #fff;
+    box-shadow: 0 0 0 4px rgba(39, 174, 96, 0.1);
+}
+
+/* Сетка карточек */
+.drugs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+    padding-bottom: 60px;
+}
+
+.card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    transition: 0.3s;
+    cursor: pointer;
+    border: 1px solid #eee;
+}
+
+.card:hover { transform: translateY(-8px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+    padding: 10px;
+    background: #fff;
+}
+
+.card-info { padding: 20px; border-top: 1px solid #f9f9f9; }
+.card-info h3 { margin: 0; font-size: 18px; color: #333; }
+.price { color: var(--main-green); font-weight: bold; font-size: 22px; margin-top: 10px; }
+
+/* Модальное окно с ПРОКРУТКОЙ */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(4px);
+}
+
+.modal-content {
+    background: white;
+    margin: 2% auto;
+    padding: 40px;
+    width: 90%;
+    max-width: 800px;
+    border-radius: 20px;
+    position: relative;
+    max-height: 85vh; /* Ограничение высоты окна */
+    overflow-y: auto;  /* Внутренняя прокрутка */
+}
+
+.close-btn {
+    position: absolute;
+    right: 20px; top: 15px;
+    font-size: 35px;
+    cursor: pointer;
+    color: #aaa;
+}
+
+.modal-header-flex {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.modal-img { width: 280px; object-fit: contain; border-radius: 10px; }
+
+.btn-map {
+    display: inline-block;
+    background: #4285F4;
+    color: white;
+    padding: 12px 24px;
+    text-decoration: none;
+    border-radius: 8px;
+    margin-top: 15px;
+    font-weight: 500;
+}
+
+/* Оформление инструкции */
+.instruction-box {
+    border-top: 2px dashed #eee;
+    padding-top: 20px;
+}
+
+.instruction-box h4 {
+    color: var(--main-green);
+    margin: 20px 0 5px 0;
+    border-left: 4px solid var(--main-green);
+    padding-left: 10px;
+}
+
+.instruction-box p { line-height: 1.6; color: #555; margin: 0 0 10px 0; }
